@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decke in AR</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; background: #eee; }
+    #viewer { position: fixed; inset: 0; }
+    #panel { position: fixed; left: 16px; right: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button, select { font-size: 20px; padding: 14px 22px; border-radius: 12px; border: none; }
+    button { background: #c8642c; color: #fff; font-weight: 600; cursor: pointer; }
+    button:disabled { background: #bbb; cursor: default; }
+    #vr { background: #444; }
+    #vr:disabled { background: #bbb; }
+    #status { position: fixed; top: 12px; left: 16px; right: 16px; font-size: 16px; color: #222; background: rgba(255,255,255,.85); padding: 10px 14px; border-radius: 10px; }
+    #status.fehler { background: #ffd9d0; color: #800; }
+    #hilfe { font-size: 14px; color: #333; background: rgba(255,255,255,.85); padding: 8px 12px; border-radius: 10px; flex-basis: 100%; }
+  </style>
+</head>
+<body>
+  <div id="viewer"></div>
+  <div id="status">Lade …</div>
+  <div id="panel">
+    <button id="ar" disabled>In den Raum stellen (AR)</button>
+    <button id="vr" disabled>VR ohne Passthrough</button>
+    <label>Maßstab <select id="massstab"></select></label>
+    <div id="hilfe">In der Brille: Abzug = Modell an den weißen Ring setzen · A/X = Maßstab wechseln · B/Y = Modell zurückholen · Stick links/rechts = drehen, hoch/runter = heben/senken</div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
